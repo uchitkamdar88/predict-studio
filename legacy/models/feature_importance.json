@@ -1,0 +1,47 @@
+{
+  "permutation_importance": [
+    {
+      "feature": "Test_Drive_Bookings",
+      "importance_mean": 0.4843668820534207,
+      "importance_std": 0.016565615302251376
+    },
+    {
+      "feature": "Price",
+      "importance_mean": 0.35960362576936133,
+      "importance_std": 0.008411865773935153
+    },
+    {
+      "feature": "Showroom_Visitors",
+      "importance_mean": 0.19174973597786732,
+      "importance_std": 0.0064144261573190016
+    },
+    {
+      "feature": "City",
+      "importance_mean": 0.06563639554011509,
+      "importance_std": 0.002458155712997215
+    },
+    {
+      "feature": "Marketing_Spend",
+      "importance_mean": 0.027934026789687694,
+      "importance_std": 0.0009620176331944442
+    },
+    {
+      "feature": "Model",
+      "importance_mean": 0.00023436493799865453,
+      "importance_std": 0.00012977288213495883
+    },
+    {
+      "feature": "Year",
+      "importance_mean": -8.711240370191664e-05,
+      "importance_std": 7.682415891540851e-05
+    }
+  ],
+  "feature_medians": {
+    "Price": 13626485.0,
+    "Year": 2023.0,
+    "Marketing_Spend": 1393180.5,
+    "Showroom_Visitors": 173.0,
+    "Test_Drive_Bookings": 49.0
+  },
+  "target_mean": 24.62278606965174
+}

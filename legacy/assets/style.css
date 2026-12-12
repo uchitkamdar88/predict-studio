@@ -1,0 +1,502 @@
+/* ============================================================
+   BMW Sales Prediction System — Executive UI Stylesheet
+   8-px spacing grid, WCAG AA contrast, light & dark token support
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+    --bmw-bg: #F8FAFC;
+    --bmw-surface: #FFFFFF;
+    --bmw-surface-alt: #F1F5F9;
+    --bmw-border: #E2E8F0;
+    --bmw-text: #0F172A;
+    --bmw-text-muted: #475569;
+    --bmw-accent: #0066B1;
+    --bmw-accent-text: #005596;
+    --bmw-info-bg: #F8FAFC;
+    --bmw-info-text: #0F172A;
+    --bmw-warn-bg: #FFFBEB;
+    --bmw-warn-text: #78350F;
+    --bmw-success-bg: #F0FDF4;
+    --bmw-success-text: #14532D;
+    --bmw-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 24px;
+    --space-4: 32px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+}
+
+/* ── Global & Focus Accessibility ────────────────────────── */
+html, body, [class*="css"] {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+
+code, pre {
+    font-family: 'JetBrains Mono', monospace !important;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid #0066B1 !important;
+    outline-offset: 2px !important;
+}
+
+.block-container {
+    padding-top: var(--space-3) !important;
+    padding-bottom: var(--space-4) !important;
+    max-width: 1360px !important;
+}
+
+/* ── Live Pulse Indicator ────────────────────────────────── */
+@keyframes live-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65); }
+    70% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+.status-pulse-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background-color: #22c55e;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+    animation: live-pulse 2s infinite ease-in-out;
+}
+
+.system-status-pill {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(34, 197, 94, 0.14);
+    border: 1px solid rgba(74, 222, 128, 0.45);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #86EFAC;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+/* ── App Header ──────────────────────────────────────────── */
+.main-header {
+    background: linear-gradient(135deg, #09121f 0%, #0f223f 55%, #003d7a 100%);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-lg);
+    color: #FFFFFF;
+    margin-bottom: var(--space-3);
+    box-shadow: 0 12px 32px rgba(9, 18, 31, 0.25);
+    border-left: 6px solid #0066B1;
+    position: relative;
+    overflow: hidden;
+}
+
+.main-header::after {
+    content: "BMW";
+    font-size: 7.5rem;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.03);
+    position: absolute;
+    right: var(--space-4);
+    top: -12px;
+    letter-spacing: 2px;
+    pointer-events: none;
+}
+
+.main-header h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 0 0 var(--space-1) 0;
+    color: #FFFFFF !important;
+    letter-spacing: -0.5px;
+}
+
+.main-header .header-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #DBEAFE;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-right: 4px;
+    margin-top: 4px;
+}
+
+.main-header p.subtitle {
+    margin: var(--space-2) 0 0 0;
+    color: #CBD5E1 !important;
+    font-size: 0.95rem;
+    font-weight: 400;
+}
+
+/* ── Section Title & Description ─────────────────────────── */
+.section-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--bmw-text);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: -0.3px;
+}
+
+.section-title::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 1.25rem;
+    background: linear-gradient(180deg, #0066B1, #0284C7);
+    border-radius: 2px;
+}
+
+.section-desc {
+    font-size: 0.92rem;
+    color: var(--bmw-text-muted);
+    margin: 0 0 var(--space-2) 0;
+}
+
+/* ── KPI Cards ───────────────────────────────────────────── */
+.kpi-card {
+    background: var(--bmw-surface);
+    border-radius: var(--radius-md);
+    padding: var(--space-2) var(--space-3);
+    box-shadow: var(--bmw-shadow);
+    border: 1px solid var(--bmw-border);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    overflow: hidden;
+    min-height: 104px;
+}
+
+.kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, #0066B1, #0284C7);
+}
+
+.kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0, 102, 177, 0.14);
+}
+
+.kpi-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--bmw-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.75px;
+    margin-bottom: var(--space-1);
+}
+
+.kpi-value {
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--bmw-text);
+    line-height: 1.15;
+    letter-spacing: -0.4px;
+}
+
+.kpi-delta {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--bmw-accent-text);
+    margin-top: 4px;
+}
+
+.kpi-sub {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--bmw-text-muted);
+    margin-top: 4px;
+}
+
+/* ── Prediction Result Box ───────────────────────────────── */
+.prediction-box {
+    background: linear-gradient(135deg, #003262 0%, #0066B1 65%, #0284C7 100%);
+    color: #FFFFFF;
+    padding: var(--space-4) var(--space-3);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    box-shadow: 0 14px 32px rgba(0, 102, 177, 0.28);
+    margin: var(--space-2) 0 var(--space-3) 0;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    position: relative;
+    overflow: hidden;
+}
+
+.prediction-box-future {
+    background: linear-gradient(135deg, #064E3B 0%, #065F46 60%, #047857 100%);
+    box-shadow: 0 14px 32px rgba(4, 120, 87, 0.28);
+}
+
+.prediction-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.6px;
+    color: #DBEAFE;
+    margin-bottom: var(--space-1);
+}
+
+.prediction-number {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.08;
+    letter-spacing: -1px;
+}
+
+.prediction-units-label {
+    font-size: 1.08rem;
+    font-weight: 500;
+    color: #E0F2FE;
+    margin-top: var(--space-1);
+}
+
+.prediction-raw {
+    font-size: 0.85rem;
+    color: #DBEAFE;
+    margin-top: var(--space-2);
+}
+
+/* ── Notice & Alert Boxes ────────────────────────────────── */
+.info-box {
+    background: var(--bmw-info-bg);
+    border: 1px solid var(--bmw-border);
+    border-left: 4px solid #0066B1;
+    border-radius: var(--radius-md);
+    padding: var(--space-2);
+    margin: var(--space-1) 0 var(--space-2) 0;
+    font-size: 0.9rem;
+    color: var(--bmw-info-text);
+    line-height: 1.55;
+}
+
+.warning-box {
+    background: var(--bmw-warn-bg);
+    border: 1px solid rgba(217, 119, 6, 0.35);
+    border-left: 4px solid #D97706;
+    border-radius: var(--radius-md);
+    padding: var(--space-2);
+    margin: var(--space-1) 0 var(--space-2) 0;
+    font-size: 0.9rem;
+    color: var(--bmw-warn-text);
+    line-height: 1.55;
+}
+
+.success-box {
+    background: var(--bmw-success-bg);
+    border: 1px solid rgba(22, 163, 74, 0.35);
+    border-left: 4px solid #16A34A;
+    border-radius: var(--radius-md);
+    padding: var(--space-2);
+    margin: var(--space-1) 0 var(--space-2) 0;
+    font-size: 0.9rem;
+    color: var(--bmw-success-text);
+    line-height: 1.55;
+}
+
+/* ── Before / After Summary Table ────────────────────────── */
+.summary-container {
+    background: var(--bmw-surface);
+    border-radius: var(--radius-md);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--bmw-border);
+    margin: var(--space-2) 0;
+}
+
+.summary-metric {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--bmw-border);
+}
+
+.summary-metric:last-child {
+    border-bottom: none;
+}
+
+.summary-key {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--bmw-text-muted);
+}
+
+.summary-val {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--bmw-accent-text);
+}
+
+.summary-val.removed {
+    color: #DC2626;
+}
+
+.summary-val.zero {
+    color: #16A34A;
+}
+
+/* ── Buttons ─────────────────────────────────────────────── */
+.stButton > button,
+.stFormSubmitButton > button {
+    background: linear-gradient(135deg, #0066B1 0%, #00427A 100%) !important;
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+    font-size: 0.94rem !important;
+    padding: 10px 24px !important;
+    border-radius: 10px !important;
+    border: none !important;
+    box-shadow: 0 4px 12px rgba(0, 102, 177, 0.25) !important;
+    transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.stButton > button:hover,
+.stFormSubmitButton > button:hover {
+    background: linear-gradient(135deg, #0077D4 0%, #004E94 100%) !important;
+    box-shadow: 0 6px 18px rgba(0, 102, 177, 0.35) !important;
+    transform: translateY(-1px) !important;
+}
+
+.stDownloadButton > button {
+    background: var(--bmw-surface) !important;
+    color: var(--bmw-accent-text) !important;
+    border: 2px solid var(--bmw-accent) !important;
+    font-weight: 600 !important;
+    font-size: 0.92rem !important;
+    border-radius: 10px !important;
+}
+
+/* ── Sidebar ─────────────────────────────────────────────── */
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #09121F 0%, #0F223F 100%) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+[data-testid="stSidebar"] * {
+    color: #E2E8F0 !important;
+}
+
+.sidebar-brand-box {
+    padding: 8px 4px 16px 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    margin-bottom: var(--space-2);
+}
+
+.sidebar-brand-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #FFFFFF !important;
+    letter-spacing: 0.6px;
+}
+
+.sidebar-brand-sub {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #93C5FD !important;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    margin-top: 2px;
+}
+
+.sidebar-group-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #93C5FD !important;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 16px 0 6px 0;
+}
+
+/* ── Tabs & Dividers ─────────────────────────────────────── */
+.stTabs [data-baseweb="tab"] {
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 12px 16px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--bmw-border);
+    margin: var(--space-3) 0;
+}
+
+/* ── Footer ──────────────────────────────────────────────── */
+.footer-text {
+    text-align: center;
+    color: var(--bmw-text-muted);
+    font-size: 0.82rem;
+    margin-top: var(--space-4);
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--bmw-border);
+}
+
+.footer-text a {
+    color: var(--bmw-accent-text);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.footer-text a:hover {
+    text-decoration: underline;
+}
+
+/* ── Mobile Responsive Breakpoints (<= 768px & ~390px) ───── */
+@media (max-width: 768px) {
+    .block-container {
+        padding-top: var(--space-2) !important;
+        padding-left: var(--space-2) !important;
+        padding-right: var(--space-2) !important;
+    }
+
+    .main-header {
+        padding: var(--space-2);
+        border-radius: var(--radius-md);
+    }
+
+    .main-header h1 {
+        font-size: 1.45rem;
+    }
+
+    .main-header::after {
+        display: none;
+    }
+
+    .prediction-box {
+        padding: var(--space-3) var(--space-2);
+        border-radius: var(--radius-md);
+    }
+
+    .prediction-number {
+        font-size: 2.1rem;
+    }
+
+    .kpi-card {
+        padding: var(--space-2);
+        margin-bottom: var(--space-1);
+        min-height: 88px;
+    }
+
+    .kpi-value {
+        font-size: 1.35rem;
+    }
+
+    .section-title {
+        font-size: 1.15rem;
+    }
+}

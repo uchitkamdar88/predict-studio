@@ -1,0 +1,14 @@
+# Copy this YAML block to the very top of README.md ONLY when deploying
+# directly to Hugging Face Spaces (Streamlit SDK or Docker SDK).
+---
+title: BMW Sales Prediction System
+emoji: B
+colorFrom: blue
+colorTo: indigo
+sdk: streamlit
+sdk_version: "1.50.0"
+python_version: "3.11"
+app_file: app.py
+pinned: false
+license: mit
+---

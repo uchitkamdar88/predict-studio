@@ -1,0 +1,15 @@
+{
+  "name": "PredictStudio — Universal In-Browser ML",
+  "short_name": "PredictStudio",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09121F",
+  "theme_color": "#0066B1",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

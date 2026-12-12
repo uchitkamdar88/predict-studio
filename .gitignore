@@ -1,0 +1,29 @@
+# Dependencies & Build
+node_modules/
+dist/
+dist-ssr/
+*.local
+*.tsbuildinfo
+
+# Testing & Reports
+coverage/
+playwright-report/
+test-results/
+lighthouse-report.*
+
+# Environment
+.env
+.env.*
+
+# Python legacy caches
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
